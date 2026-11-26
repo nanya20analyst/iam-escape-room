@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IAM ESCAPE ROOM | Think Like a Defender. Investigate. Secure. Escape.</title>
+  <meta name="description" content="An interactive AWS IAM and cloud security simulation. Investigate incidents, fix policies and escape six rooms.">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header id="site-nav"></header>
+
+  <main>
+    <!-- 1. HERO -->
+    <section class="hero">
+      <div class="container">
+        <span class="tag"><span class="pulse-dot"></span> LIVE SIMULATION &middot; INCIDENT IN PROGRESS</span>
+        <h1><span class="glow-text">IAM ESCAPE ROOM</span></h1>
+        <p class="tagline">Think Like a Defender. Investigate. Secure. Escape.</p>
+        <p class="lead">An interactive AWS cloud security simulation. Six timed rooms, six realistic incidents. Read the evidence, edit real IAM policies and lock the attackers out before the clock hits zero.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" id="start-btn" href="/register.html">START YOUR MISSION</a>
+          <a class="btn btn-outline btn-lg" id="login-btn" href="/login.html">Log in</a>
+        </div>
+
+        <div class="terminal" aria-hidden="true">
+          <div class="terminal-bar"><i></i><i></i><i></i></div>
+<pre><span class="t-muted">$ aws cloudtrail lookup-events --simulated</span>
+<span class="t-red">[ALERT]</span> ConsoleLogin  user=admin-backup  MFA=No  ip=198.51.100.77
+<span class="t-red">[ALERT]</span> StopLogging   trail=org-trail
+<span class="t-cyan">[HINT]</span>  "Action": "*"  ->  who allowed this?
+<span class="t-muted">&gt; Your move, defender.</span><span class="cursor"></span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. WHAT IS IAM -->
+    <section class="section" id="about">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">// briefing</span>
+          <h2>What is AWS IAM, and why does it matter?</h2>
+          <p class="muted"><b>AWS Identity and Access Management (IAM)</b> decides <i>who</i> can do <i>what</i> to <i>which</i> resource in a cloud account. Almost every cloud breach story includes the same ingredients: a forgotten account, a policy that says <code>"Action": "*"</code>, or a storage bucket open to the world.</p>
+          <ul class="checklist">
+            <li><b>Users, groups and roles</b> are the identities that can act in the account.</li>
+            <li><b>Policies</b> are JSON documents with an Effect, Action, Resource and optional Condition.</li>
+            <li><b>Least privilege</b> means giving only the access a job needs, nothing more.</li>
+            <li><b>CloudTrail</b> records API activity, so defenders can investigate what happened.</li>
+          </ul>
+        </div>
+        <div class="card">
+<pre class="code" style="max-height:none" id="sample-policy"></pre>
+          <p class="muted" style="margin:.8rem 0 0;font-size:.85rem">&uarr; A real-looking policy. Can you spot what is dangerous? You will in Room 2.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HOW IT WORKS -->
+    <section class="section" id="how" style="background:rgba(10,20,38,.5)">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">// how it works</span>
+          <h2>Every room is a mission</h2>
+          <p>Each room tells a story, gives you evidence and a countdown. Solve every challenge to escape.</p>
+        </div>
+        <div class="grid grid-4 steps">
+          <div class="card step"><h3>1. Read the briefing</h3><p class="muted">Company background, incident severity, your objective and the time you have.</p></div>
+          <div class="card step"><h3>2. Investigate</h3><p class="muted">Inspect simulated IAM users, policies, bucket settings or CloudTrail logs.</p></div>
+          <div class="card step"><h3>3. Fix it</h3><p class="muted">Answer questions and edit JSON policies. The server checks your work.</p></div>
+          <div class="card step"><h3>4. Learn from the post-mortem</h3><p class="muted">See what went wrong, why it was dangerous and how to prevent it.</p></div>
+        </div>
+        <div class="grid grid-4 mt" style="margin-top:1.25rem">
+          <div class="card"><b class="plus">+100</b> <span class="muted">points for completing a mission</span></div>
+          <div class="card"><b class="minus">&minus;10</b> <span class="muted">for each wrong answer</span></div>
+          <div class="card"><b class="minus">&minus;5</b> <span class="muted">for each hint you use</span></div>
+          <div class="card"><b class="plus">+20</b> <span class="muted">bonus for finishing in time</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SIX ROOMS (loaded from the backend) -->
+    <section class="section" id="rooms">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">// the six rooms</span>
+          <h2>Six rooms. One path. Zero shortcuts.</h2>
+          <p>Rooms unlock in order. Finish one to open the next.</p>
+        </div>
+        <div class="grid grid-3" id="room-grid"><div class="loading"><div class="spinner"></div>Loading rooms...</div></div>
+      </div>
+    </section>
+
+    <!-- 5. FEATURES -->
+    <section class="section" style="background:rgba(10,20,38,.5)">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">// features</span>
+          <h2>Learning by doing, not by memorising</h2>
+        </div>
+        <div class="grid grid-3">
+          <div class="card hover"><div class="icon-box">__icon_code__</div><h3>Live IAM policy editor</h3><p class="muted">Edit real JSON policies with syntax highlighting, instant JSON checking and wildcard warnings.</p></div>
+          <div class="card hover"><div class="icon-box">__icon_bolt__</div><h3>Countdown and scoring</h3><p class="muted">A timer, penalties, hints and bonuses, all calculated and stored securely by the server.</p></div>
+          <div class="card hover"><div class="icon-box">__icon_shield__</div><h3>Post-mortem reports</h3><p class="muted">After every mission: the vulnerability, its impact and the fix, like a real incident review.</p></div>
+          <div class="card hover"><div class="icon-box">__icon_trophy__</div><h3>Progress and leaderboard</h3><p class="muted">Levels, points, completion tracking and a leaderboard of the top defenders.</p></div>
+          <div class="card hover"><div class="icon-box">__icon_lock__</div><h3>100% simulated</h3><p class="muted">No real AWS account is touched and no real attack is run. Safe to experiment and fail.</p></div>
+          <div class="card hover"><div class="icon-box">__icon_radar__</div><h3>Real-world scenarios</h3><p class="muted">Orphaned accounts, privilege escalation, public buckets and a CloudTrail breach investigation.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CALL TO ACTION -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <h2>Ready to take the first mission?</h2>
+          <p class="muted">Create a free account to save your score and climb the leaderboard.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="/register.html" id="cta-register">Register</a>
+            <a class="btn btn-outline btn-lg" href="/login.html" id="cta-login">Log in</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="/js/common.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>
